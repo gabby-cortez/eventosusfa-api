@@ -1,0 +1,72 @@
+@baseUrl = http://127.0.0.1:8000/api
+
+### 1 · Listado de eventos
+GET {{baseUrl}}/events
+Accept: application/json
+
+### 2 · Detalle del evento 1
+GET {{baseUrl}}/events/1
+Accept: application/json
+
+### 3 · POST válido: crear evento ficticio, responde 201
+POST {{baseUrl}}/events
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "Hackatón USFA",
+  "description": "Evento ficticio de práctica",
+  "starts_at": "2026-12-22T10:00:00Z",
+  "venue": "Aula 105",
+  "capacity": 60,
+  "status": "draft"
+}
+
+### 4 · POST inválido: title muy corto, responde 422
+POST {{baseUrl}}/events
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "X"
+}
+
+### 5 · PUT: reemplaza todos los campos del evento 1, responde 200
+PUT {{baseUrl}}/events/1
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "Taller de Git avanzado",
+  "description": "Ramas, merge y pull requests",
+  "starts_at": "2026-12-13T15:00:00Z",
+  "venue": "Laboratorio 3",
+  "capacity": 30,
+  "status": "published"
+}
+
+### 6 · PATCH: cambia solo el estado del evento 2, responde 200
+PATCH {{baseUrl}}/events/2
+Content-Type: application/json
+Accept: application/json
+
+{
+  "status": "cancelled"
+}
+
+### 7 · PATCH inválido: capacidad 0, responde 422
+PATCH {{baseUrl}}/events/2
+Content-Type: application/json
+Accept: application/json
+
+{
+  "capacity": 0
+}
+
+### 8 · DELETE: borra el evento 3, responde 204
+DELETE {{baseUrl}}/events/3
+Accept: application/json
+
+### 9 · DELETE de un id inexistente, responde 404
+DELETE {{baseUrl}}/events/99999
+Accept: application/json
